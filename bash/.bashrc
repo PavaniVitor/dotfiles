@@ -131,6 +131,6 @@ fi
 
 [ "$(command -v nvim)" ] && alias vim="nvim"
 
-. "$HOME/.local/share/../bin/env"
+[ -f "$HOME/.local/share/../bin/env"] && . "$HOME/.local/share/../bin/env"
 
 [ -f ~/.fzf.bash ] && source ~/.fzf.bash
