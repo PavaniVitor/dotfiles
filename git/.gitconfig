@@ -4,7 +4,31 @@
 [core]
 	excludesFile = ~/.gitignore
 	whitespace = space-before-tab,-indent-with-non-tab,trailing-space
-	pager = less -x1,5
+	pager = delta
+
+[interactive]
+    diffFilter = delta --color-only
+
+[delta]
+    navigate = true  # use n and N to move between diff sections
+    dark = true      # or light = true, or omit for auto-detection
+	side-by-side = true
+	hunk-header-style = file line-number syntax
+	syntax-theme = gruvbox-dark
+	minus-style = "syntax \"#3c1f1e\""
+	minus-emph-style = "syntax \"#72261d\""
+	plus-style = "syntax \"#32361a\""
+	plus-emph-style = "syntax \"#56581e\""
+	line-numbers-minus-style = "\"#fb4934\""
+	line-numbers-plus-style = "\"#b8bb26\""
+	line-numbers-zero-style = "\"#928374\""
+	line-numbers-left-style = "\"#665c54\""
+	line-numbers-right-style = "\"#665c54\""
+	hunk-header-decoration-style = "\"#fabd2f\" box"
+	file-style = "\"#fabd2f\" bold"
+	file-decoration-style = "\"#fabd2f\" ul"
+	minus-non-emph-style = syntax
+	plus-non-emph-style = syntax
 
 [init]
 	defaultBranch = main
@@ -79,3 +103,9 @@
 
 [help]
     autocorrect = prompt
+[diff]
+	tool = delta
+[difftool]
+	prompt = false
+[difftool "delta"]
+	cmd = env -u GIT_EXTERNAL_DIFF delta \"$LOCAL\" \"$REMOTE\"
